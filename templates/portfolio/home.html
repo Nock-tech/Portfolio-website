@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Tech Portfolio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <h1 class="display-2 fw-bold mb-4 fade-in">HI, I'M A <span class="text-neon">DEVELOPER</span></h1>
+                <h3 class="mb-4 fade-in">
+                    <span id="typing-text" data-text="Software Developer | Python Django Developer | Tech Enthusiast"></span>
+                </h3>
+                <p class="lead mb-5 fade-in">Building the future of tech with clean code and innovative solutions.</p>
+                <div class="cta-buttons fade-in">
+                    <a href="#projects" class="btn btn-neon me-3">View Projects</a>
+                    <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-2">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fade-in">MY <span class="text-neon">PROJECTS</span></h2>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="glass-card fade-in">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}" class="project-card-img w-100">
+                {% else %}
+                <img src="https://via.placeholder.com/400x200" alt="Placeholder" class="project-card-img w-100">
+                {% endif %}
+                <div class="p-4">
+                    <h4 class="mb-2">{{ project.title }}</h4>
+                    <p class="text-muted small mb-3">{{ project.technologies }}</p>
+                    <p class="mb-4">{{ project.description|truncatewords:20 }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a href="{% url 'portfolio:project_detail' project.slug %}" class="btn btn-neon btn-sm">View Details</a>
+                        <div>
+                            {% if project.github_link %}
+                            <a href="{{ project.github_link }}" class="text-light mx-2" target="_blank"><i class="fab fa-github"></i></a>
+                            {% endif %}
+                            {% if project.live_demo %}
+                            <a href="{{ project.live_demo }}" class="text-light mx-2" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p>No projects uploaded yet. Check back soon!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 bg-darker">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 fade-in">
+                <h2 class="mb-4">ABOUT <span class="text-neon">ME</span></h2>
+                <p class="lead">Passionate software developer specializing in backend development with Python and Django.</p>
+                <p>I love creating robust web applications, exploring AI technologies, and building responsive user interfaces. My goal is to deliver high-quality software that solves real-world problems.</p>
+                <div class="mt-4">
+                    <h5>Tech Stack:</h5>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <span class="badge bg-secondary">Python</span>
+                        <span class="badge bg-secondary">Django</span>
+                        <span class="badge bg-secondary">JavaScript</span>
+                        <span class="badge bg-secondary">Bootstrap 5</span>
+                        <span class="badge bg-secondary">SQLite</span>
+                        <span class="badge bg-secondary">Git</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-center fade-in">
+                <div class="glass-card p-5 d-inline-block">
+                    <i class="fas fa-code fa-5x text-neon mb-3"></i>
+                    <h3>Clean Code</h3>
+                    <p>Writing maintainable and efficient code is my priority.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 fade-in">GET IN <span class="text-neon">TOUCH</span></h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="glass-card p-4 fade-in">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control bg-dark text-light border-secondary">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Subject</label>
+                                <input type="text" class="form-control bg-dark text-light border-secondary">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control bg-dark text-light border-secondary" rows="5"></textarea>
+                            </div>
+                            <div class="col-12 text-center mt-4">
+                                <button type="submit" class="btn btn-neon">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
